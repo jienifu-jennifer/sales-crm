@@ -1,0 +1,379 @@
+/* === 全局基础 === */
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* === 安全区适配 === */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* === 可滚动区域（iOS 必须加这个才能滑） === */
+#main-content,
+#modal-content {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* === 滚动条美化 === */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* === 卡片通用 === */
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.card:active {
+  transform: scale(0.98);
+}
+
+/* === 标签样式 === */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tag-a { background: #fee2e2; color: #dc2626; }
+.tag-b { background: #fef3c7; color: #d97706; }
+.tag-c { background: #dbeafe; color: #2563eb; }
+
+/* === 阶段标签 === */
+.stage-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+}
+.stage-initial { background: #f3f4f6; color: #6b7280; }
+.stage-demand   { background: #dbeafe; color: #2563eb; }
+.stage-proposal { background: #fef3c7; color: #d97706; }
+.stage-negotiate{ background: #fce7f3; color: #db2777; }
+.stage-won      { background: #d1fae5; color: #059669; }
+.stage-lost     { background: #fee2e2; color: #dc2626; }
+
+/* === 风险指示 === */
+.risk-low    { color: #10b981; }
+.risk-medium { color: #f59e0b; }
+.risk-high   { color: #ef4444; }
+
+.risk-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: #e5e7eb;
+  overflow: hidden;
+}
+.risk-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+.risk-bar-fill.low    { background: #10b981; }
+.risk-bar-fill.medium { background: #f59e0b; }
+.risk-bar-fill.high   { background: #ef4444; }
+
+/* === 底部导航激活态 === */
+.nav-btn {
+  transition: color 0.2s;
+}
+.nav-btn.active {
+  color: #2563eb;
+}
+
+/* === 表单样式 === */
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f9fafb;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.form-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+  background: white;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 4px;
+}
+.form-group {
+  margin-bottom: 14px;
+}
+
+/* === 按钮 === */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: #2563eb;
+  color: white;
+}
+.btn-primary:active {
+  background: #1d4ed8;
+}
+.btn-secondary {
+  background: #f3f4f6;
+  color: #374151;
+}
+.btn-danger {
+  background: #ef4444;
+  color: white;
+}
+.btn-success {
+  background: #10b981;
+  color: white;
+}
+
+/* === 浮动按钮 === */
+.fab {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+  z-index: 25;
+  border: none;
+  font-size: 24px;
+}
+.fab:active {
+  transform: scale(0.92);
+  background: #1d4ed8;
+}
+
+/* === 时间轴 === */
+.timeline {
+  position: relative;
+  padding-left: 20px;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: #e5e7eb;
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 16px;
+}
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -18px;
+  top: 4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  border: 2px solid white;
+}
+.timeline-item.active::before {
+  background: #2563eb;
+}
+
+/* === 模态框动画 === */
+#modal-content {
+  animation: modalIn 0.2s ease-out;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* === 空状态 === */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #9ca3af;
+}
+.empty-state svg {
+  margin: 0 auto 16px;
+  opacity: 0.5;
+}
+
+/* === 搜索框 === */
+.search-box {
+  position: relative;
+  margin-bottom: 12px;
+}
+.search-box input {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 14px;
+  background: white;
+}
+.search-box svg {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+/* === 筛选栏 === */
+.filter-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.filter-bar::-webkit-scrollbar {
+  display: none;
+}
+.filter-chip {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  background: white;
+  border: 1px solid #e5e7eb;
+  color: #6b7280;
+  white-space: nowrap;
+}
+.filter-chip.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+/* === 日报卡片 === */
+.daily-card {
+  border-left: 3px solid #2563eb;
+}
+.daily-card.visit  { border-left-color: #2563eb; }
+.daily-card.call   { border-left-color: #10b981; }
+.daily-card.wechat { border-left-color: #8b5cf6; }
+.daily-card.email  { border-left-color: #6b7280; }
+.daily-card.meeting{ border-left-color: #f59e0b; }
+
+/* === 待办项 === */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: white;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.todo-checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #d1d5db;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.todo-checkbox.checked {
+  background: #10b981;
+  border-color: #10b981;
+}
+.todo-checkbox.checked::after {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+}
+.todo-text {
+  flex: 1;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.todo-text.done {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+.todo-meta {
+  font-size: 11px;
+  color: #9ca3af;
+}
+.todo-overdue {
+  color: #ef4444;
+  font-weight: 600;
+}
+.todo-today {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+/* === 看板数字 === */
+.stat-card {
+  text-align: center;
+  padding: 16px 8px;
+}
+.stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stat-label {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+/* === 进度环 === */
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.5s ease;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
